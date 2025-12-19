@@ -1,0 +1,14 @@
+rules:
+  - id: yara-path-traversal-beer-pic
+    languages: [javascript]
+    message: "Possible path traversal: user-controlled filename used to build a file path and read it."
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          var $FILENAME = req.query.$PARAM;
+          ...
+          var $FILEPATH = '../../../uploads/' + $FILENAME;
+          ...
+          fs.readFile(path.join(__dirname, $FILEPATH), function($ERR, $DATA) {
+            ...
+          });

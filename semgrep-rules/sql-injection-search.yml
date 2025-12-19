@@ -1,0 +1,13 @@
+rules:
+  - id: yara-sql-injection-search
+    languages: [javascript]
+    message: "Possible SQL injection: dynamic SQL built from req.params.filter and req.params.query."
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          const $FILTER = req.params.filter;
+          const $QUERY = req.params.query;
+          ...
+          const $SQL = "SELECT * FROM beers WHERE " + $FILTER + " = '" + $QUERY + "'";
+          ...
+          db.sequelize.query($SQL, { type: 'RAW' });

@@ -1,0 +1,11 @@
+# node / runtime stuff
+node_modules/
+db/
+uploads/
+
+# env & secrets
+.env
+
+# logs
+app.log
+app_err.log

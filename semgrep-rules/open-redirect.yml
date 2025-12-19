@@ -1,0 +1,12 @@
+rules:
+  - id: yara-open-redirect-url
+    languages: [javascript]
+    message: "Possible open redirect: user-controlled query parameter passed directly to res.redirect()."
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          var $URL = req.query.url;
+          ...
+          if ($URL) {
+            res.redirect($URL);
+          }
